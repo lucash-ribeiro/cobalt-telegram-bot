@@ -34,11 +34,9 @@ You also need [git](https://git-scm.com/downloads) to download the code.
 ### 4. Download the bot
 
 ```
-git clone https://github.com/YOUR-USERNAME/cobalt-telegram-bot.git
+git clone https://github.com/lucash-ribeiro/cobalt-telegram-bot.git
 cd cobalt-telegram-bot
 ```
-
-(Replace `YOUR-USERNAME` with the account that hosts this repository.)
 
 ### 5. Add your settings
 
