@@ -40,6 +40,7 @@ type Bot struct {
 	downloader Downloader
 	messenger  Messenger
 	log        *slog.Logger
+	allowed    map[int64]struct{} // nil means every chat is served
 }
 
 // New builds a Bot from its collaborators.
@@ -49,6 +50,9 @@ func New(r Resolver, d Downloader, m Messenger, log *slog.Logger) *Bot {
 
 // HandleMessage downloads the first link in msg and sends the media back.
 func (b *Bot) HandleMessage(ctx context.Context, msg telegram.Message) {
+	if !b.permits(msg.Chat.ID) {
+		return
+	}
 	link := urlPattern.FindString(msg.Text)
 	if link == "" {
 		b.reply(ctx, msg.Chat.ID, promptForLink)

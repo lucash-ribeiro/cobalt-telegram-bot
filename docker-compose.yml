@@ -18,3 +18,4 @@ services:
     environment:
       TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:?set TELEGRAM_TOKEN}
       COBALT_API_URL: "http://cobalt:9000/"
+      ALLOWED_CHAT_IDS: ${ALLOWED_CHAT_IDS:?set ALLOWED_CHAT_IDS}

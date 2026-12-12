@@ -35,6 +35,12 @@ func run(log *slog.Logger) error {
 	tg := telegram.NewClient(telegramAPI, token, httpClient)
 	cb := cobalt.NewClient(cobaltURL, os.Getenv("COBALT_API_KEY"), httpClient)
 	b := bot.New(cb, bot.NewHTTPDownloader(httpClient), tg, log)
+	// Fail closed: the bot spends paid proxy bandwidth, so it never starts open to everyone.
+	allowed, err := bot.ParseChatIDs(os.Getenv("ALLOWED_CHAT_IDS"))
+	if err != nil {
+		return fmt.Errorf("reading ALLOWED_CHAT_IDS: %w", err)
+	}
+	b.RestrictTo(allowed)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
