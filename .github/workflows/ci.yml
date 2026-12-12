@@ -31,4 +31,7 @@ jobs:
           if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
             echo "Coolify secrets not set, skipping deploy"; exit 0
           fi
-          curl --fail -sS -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK"
+          # Secrets pasted from a clipboard often carry a trailing newline, which Coolify rejects with 401.
+          TOKEN="$(printf %s "$COOLIFY_TOKEN" | tr -d '[:space:]')"
+          URL="$(printf %s "$COOLIFY_WEBHOOK" | tr -d '[:space:]')"
+          curl --fail -sS -H "Authorization: Bearer $TOKEN" "$URL"
