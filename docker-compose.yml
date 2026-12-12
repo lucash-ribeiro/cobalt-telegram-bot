@@ -5,6 +5,8 @@ services:
     environment:
       # Tunnel URLs are built from this, and the bot reaches cobalt over the compose network.
       API_URL: "http://cobalt:9000/"
+      # Residential proxy so YouTube doesn't block the VPS datacenter IP; empty disables it.
+      API_EXTERNAL_PROXY: ${COBALT_PROXY:-}
     expose:
       - "9000"
 
