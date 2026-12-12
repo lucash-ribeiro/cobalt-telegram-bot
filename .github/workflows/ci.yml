@@ -34,6 +34,6 @@ jobs:
           # Secrets pasted from a clipboard often carry a trailing newline, which Coolify rejects with 401.
           TOKEN="$(printf %s "$COOLIFY_TOKEN" | tr -d '[:space:]')"
           URL="$(printf %s "$COOLIFY_WEBHOOK" | tr -d '[:space:]')"
-          STATUS="$(curl -sS -o response.txt -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$URL")"
+          STATUS="$(curl -sS -X POST -o response.txt -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$URL")"
           echo "Coolify answered HTTP $STATUS: $(cat response.txt)"
           test "$STATUS" -lt 300
