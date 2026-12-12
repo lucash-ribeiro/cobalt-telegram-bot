@@ -1,0 +1,18 @@
+services:
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:11
+    restart: unless-stopped
+    environment:
+      # Tunnel URLs are built from this, and the bot reaches cobalt over the compose network.
+      API_URL: "http://cobalt:9000/"
+    expose:
+      - "9000"
+
+  bot:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - cobalt
+    environment:
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:?set TELEGRAM_TOKEN}
+      COBALT_API_URL: "http://cobalt:9000/"
